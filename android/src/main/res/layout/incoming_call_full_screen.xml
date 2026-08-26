@@ -19,6 +19,7 @@
         android:layout_height="128dp"
         android:background="@android:color/transparent"
         android:contentDescription="@null"
+        android:padding="8dp"
         android:scaleType="centerCrop" />
 
     <TextView
