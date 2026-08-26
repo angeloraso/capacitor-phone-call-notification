@@ -5,6 +5,7 @@ import static ar.com.anura.plugins.phonecallnotification.PhoneCallNotification.I
 import static ar.com.anura.plugins.phonecallnotification.PhoneCallNotification.INCOMING_CALL_TAP_ACTION;
 import static ar.com.anura.plugins.phonecallnotification.PhoneCallNotification.INCOMING_CALL_TERMINATE_ACTION;
 
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -21,17 +22,31 @@ public class IncomingCallNotificationActivity extends AppCompatActivity {
     Log.d(TAG, "Phone call notification activity");
 
     Intent intent = getIntent();
+    String action = intent.getAction();
 
-    String response = getResponse(intent.getAction());
+    if (INCOMING_CALL_TAP_ACTION.equals(action) && isDeviceLocked()) {
+      Log.d(TAG, "Ignoring incoming call notification tap while device is locked");
+      finish();
+      return;
+    }
+
+    String response = getResponse(action);
     if (response != null) {
       PhoneCallNotification.dispatchResponse(getApplicationContext(), response);
-      if (!INCOMING_CALL_TAP_ACTION.equals(intent.getAction())) {
+      if (!INCOMING_CALL_TAP_ACTION.equals(action)) {
         IncomingCallNotificationService.stopService(getApplicationContext());
       }
     }
 
-    openMainActivity();
+    if (INCOMING_CALL_ANSWER_ACTION.equals(action) || INCOMING_CALL_TAP_ACTION.equals(action)) {
+      openMainActivity();
+    }
     finish();
+  }
+
+  private boolean isDeviceLocked() {
+    KeyguardManager keyguardManager = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+    return keyguardManager != null && keyguardManager.isKeyguardLocked();
   }
 
   private String getResponse(String action) {
