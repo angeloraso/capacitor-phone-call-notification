@@ -38,7 +38,11 @@ public class IncomingCallNotificationActivity extends AppCompatActivity {
       }
     }
 
-    if (INCOMING_CALL_ANSWER_ACTION.equals(action) || INCOMING_CALL_TAP_ACTION.equals(action)) {
+    if (
+      INCOMING_CALL_ANSWER_ACTION.equals(action) ||
+      INCOMING_CALL_TERMINATE_ACTION.equals(action) ||
+      INCOMING_CALL_TAP_ACTION.equals(action)
+    ) {
       openMainActivity();
     }
     finish();

@@ -20,6 +20,9 @@
           android:name=".IncomingCallFullNotificationActivity"
           android:enabled="true"
           android:launchMode="singleTask"
+          android:taskAffinity=""
+          android:excludeFromRecents="true"
+          android:theme="@style/PhoneCallNotificationFullScreenTheme"
           android:exported="false" >
         </activity>
 

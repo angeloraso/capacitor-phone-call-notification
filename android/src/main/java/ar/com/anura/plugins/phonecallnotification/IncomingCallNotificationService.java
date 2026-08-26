@@ -22,6 +22,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.PowerManager;
 import android.text.Html;
 import android.util.Log;
 import androidx.annotation.NonNull;
@@ -33,6 +34,7 @@ public class IncomingCallNotificationService extends Service {
   private static final long MAX_SHORT_SERVICE_TIMEOUT_MILLIS = 170_000L;
   private final Handler timeoutHandler = new Handler(Looper.getMainLooper());
   private final Runnable timeoutRunnable = this::stopSelf;
+  private Boolean screenWasOffBeforeNotification;
 
   public IncomingCallNotificationService() {}
 
@@ -66,6 +68,7 @@ public class IncomingCallNotificationService extends Service {
     timeoutHandler.removeCallbacks(timeoutRunnable);
     stopForeground(true);
     getNotificationManager().cancel(INCOMING_CALL_NOTIFICATION_ID);
+    sendBroadcast(new Intent(IncomingCallFullNotificationActivity.ACTION_DISMISS).setPackage(getPackageName()));
     super.onDestroy();
   }
 
@@ -147,6 +150,12 @@ public class IncomingCallNotificationService extends Service {
 
     Intent intent = new Intent(getApplicationContext(), IncomingCallFullNotificationActivity.class);
     intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+    intent.putExtra(IncomingCallFullNotificationActivity.EXTRA_SETTINGS, settings);
+    if (screenWasOffBeforeNotification == null) {
+      PowerManager powerManager = (PowerManager) getSystemService(POWER_SERVICE);
+      screenWasOffBeforeNotification = powerManager != null && !powerManager.isInteractive();
+    }
+    intent.putExtra(IncomingCallFullNotificationActivity.EXTRA_SCREEN_WAS_OFF, screenWasOffBeforeNotification);
     PendingIntent pendingIntent = PendingIntent.getActivity(
       getApplicationContext(),
       0,
