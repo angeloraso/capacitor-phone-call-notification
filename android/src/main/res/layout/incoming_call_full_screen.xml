@@ -16,7 +16,7 @@
     <FrameLayout
         android:layout_width="128dp"
         android:layout_height="128dp"
-        android:padding="8dp">
+        android:padding="24dp">
 
         <ImageView
             android:id="@+id/incoming_call_picture"
