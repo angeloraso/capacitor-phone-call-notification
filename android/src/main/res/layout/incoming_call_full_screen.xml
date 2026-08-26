@@ -15,17 +15,17 @@
 
     <FrameLayout
         android:layout_width="128dp"
-        android:layout_height="128dp"
-        android:padding="24dp">
+        android:layout_height="128dp">
 
         <ImageView
             android:id="@+id/incoming_call_picture"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:layout_gravity="center"
             android:background="@drawable/circular_image_background"
             android:clipToOutline="true"
             android:contentDescription="@null"
-            android:scaleType="centerCrop" />
+            android:scaleType="fitCenter" />
 
     </FrameLayout>
 
