@@ -111,6 +111,7 @@ public class IncomingCallFullNotificationActivity extends AppCompatActivity {
   private void showIncomingCall(IncomingPhoneCallNotificationSettings settings) {
     setContentView(R.layout.incoming_call_full_screen);
 
+    FrameLayout frameLayout = findViewById(R.id.incoming_call_picture_frame);
     ImageView picture = findViewById(R.id.incoming_call_picture);
     View background = findViewById(R.id.incoming_call_full_screen);
     TextView callingName = findViewById(R.id.incoming_call_name);
@@ -121,13 +122,13 @@ public class IncomingCallFullNotificationActivity extends AppCompatActivity {
     background.setBackgroundColor(parseColor(settings.getFullScreenBackgroundColor()));
     callingName.setTextColor(parseColor(settings.getFullScreenCallingNameColor()));
     callingNumber.setTextColor(parseColor(settings.getFullScreenCallingNumberColor()));
-    picture.setOutlineProvider(new ViewOutlineProvider() {
+    frameLayout.setOutlineProvider(new ViewOutlineProvider() {
       @Override
       public void getOutline(View view, Outline outline) {
         outline.setOval(0, 0, view.getWidth(), view.getHeight());
       }
     });
-    picture.setClipToOutline(true);
+    frameLayout.setClipToOutline(true);
     picture.setImageResource(getPictureResId(settings.getPicture()));
     callingName.setText(settings.getCallingName());
     callingNumber.setText(settings.getCallingNumber());
