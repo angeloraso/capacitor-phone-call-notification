@@ -331,6 +331,13 @@
           "type": "string"
         },
         {
+          "name": "fullScreenBackgroundColor",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
           "name": "color",
           "tags": [],
           "docs": "",

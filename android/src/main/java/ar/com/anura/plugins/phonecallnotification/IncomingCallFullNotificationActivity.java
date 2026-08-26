@@ -110,11 +110,13 @@ public class IncomingCallFullNotificationActivity extends AppCompatActivity {
     setContentView(R.layout.incoming_call_full_screen);
 
     ImageView picture = findViewById(R.id.incoming_call_picture);
+    View background = findViewById(R.id.incoming_call_full_screen);
     TextView callingName = findViewById(R.id.incoming_call_name);
     TextView callingNumber = findViewById(R.id.incoming_call_number);
     LinearLayout standardActions = findViewById(R.id.incoming_call_standard_actions);
     LinearLayout callWaitingActions = findViewById(R.id.incoming_call_waiting_actions);
 
+    background.setBackgroundColor(parseColor(settings.getFullScreenBackgroundColor()));
     picture.setImageResource(getPictureResId(settings.getPicture()));
     callingName.setText(settings.getCallingName());
     callingNumber.setText(settings.getCallingNumber());

@@ -27,6 +27,7 @@ export interface IncomingPhoneCallNotificationSettings {
   holdButtonColor: string;
   holdAndAnswerButtonText: string;
   holdAndAnswerButtonColor: string;
+  fullScreenBackgroundColor: string;
   color: string;
   duration: number;
   channelName: string;
