@@ -1,6 +1,6 @@
 {
   "name": "@anuradev/capacitor-phone-call-notification",
-  "version": "8.1.8",
+  "version": "8.1.9",
   "description": "Capacitor plugin to create phone call notifications",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
