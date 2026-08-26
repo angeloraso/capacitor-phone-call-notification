@@ -201,6 +201,8 @@ removeAllListeners() => Promise<void>
 | **`holdAndAnswerButtonText`**       | <code>string</code>  |
 | **`holdAndAnswerButtonColor`**      | <code>string</code>  |
 | **`fullScreenBackgroundColor`**     | <code>string</code>  |
+| **`fullScreenCallingNameColor`**    | <code>string</code>  |
+| **`fullScreenCallingNumberColor`**  | <code>string</code>  |
 | **`color`**                         | <code>string</code>  |
 | **`duration`**                      | <code>number</code>  |
 | **`channelName`**                   | <code>string</code>  |

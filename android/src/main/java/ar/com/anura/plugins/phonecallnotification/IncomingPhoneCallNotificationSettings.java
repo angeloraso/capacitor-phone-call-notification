@@ -21,6 +21,8 @@ public class IncomingPhoneCallNotificationSettings implements Serializable {
   public static final String DEFAULT_HOLD_AND_ANSWER_BUTTON_TEXT = "Hold & answer";
   public static final String DEFAULT_HOLD_AND_ANSWER_BUTTON_COLOR = "#65bf6c";
   public static final String DEFAULT_FULL_SCREEN_BACKGROUND_COLOR = "#202124";
+  public static final String DEFAULT_FULL_SCREEN_CALLING_NAME_COLOR = "#FFFFFFFF";
+  public static final String DEFAULT_FULL_SCREEN_CALLING_NUMBER_COLOR = "#B3FFFFFF";
   public static final String DEFAULT_COLOR = "#666666";
   public static final int DEFAULT_DURATION = 0;
   public static final String DEFAULT_CHANNEL_NAME = "phone-call-notification";
@@ -46,6 +48,8 @@ public class IncomingPhoneCallNotificationSettings implements Serializable {
   private final String holdAndAnswerButtonText;
   private final String holdAndAnswerButtonColor;
   private final String fullScreenBackgroundColor;
+  private final String fullScreenCallingNameColor;
+  private final String fullScreenCallingNumberColor;
   private final String color;
   private final int duration;
   private final String channelName;
@@ -74,6 +78,12 @@ public class IncomingPhoneCallNotificationSettings implements Serializable {
     this.fullScreenBackgroundColor = builder.fullScreenBackgroundColor != null
       ? builder.fullScreenBackgroundColor
       : DEFAULT_FULL_SCREEN_BACKGROUND_COLOR;
+    this.fullScreenCallingNameColor = builder.fullScreenCallingNameColor != null
+      ? builder.fullScreenCallingNameColor
+      : DEFAULT_FULL_SCREEN_CALLING_NAME_COLOR;
+    this.fullScreenCallingNumberColor = builder.fullScreenCallingNumberColor != null
+      ? builder.fullScreenCallingNumberColor
+      : DEFAULT_FULL_SCREEN_CALLING_NUMBER_COLOR;
     this.color = builder.color != null ? builder.color : DEFAULT_COLOR;
     this.duration = builder.duration != null ? builder.duration : DEFAULT_DURATION;
     this.channelName = builder.channelName != null ? builder.channelName : DEFAULT_CHANNEL_NAME;
@@ -101,6 +111,8 @@ public class IncomingPhoneCallNotificationSettings implements Serializable {
     private String holdAndAnswerButtonText;
     private String holdAndAnswerButtonColor;
     private String fullScreenBackgroundColor;
+    private String fullScreenCallingNameColor;
+    private String fullScreenCallingNumberColor;
     private String color;
     private Integer duration;
     private String channelName;
@@ -126,6 +138,8 @@ public class IncomingPhoneCallNotificationSettings implements Serializable {
     public Builder holdAndAnswerButtonText(String text) { this.holdAndAnswerButtonText = text; return this; }
     public Builder holdAndAnswerButtonColor(String color) { this.holdAndAnswerButtonColor = color; return this; }
     public Builder fullScreenBackgroundColor(String color) { this.fullScreenBackgroundColor = color; return this; }
+    public Builder fullScreenCallingNameColor(String color) { this.fullScreenCallingNameColor = color; return this; }
+    public Builder fullScreenCallingNumberColor(String color) { this.fullScreenCallingNumberColor = color; return this; }
     public Builder color(String color) { this.color = color; return this; }
     public Builder duration(Integer duration) { this.duration = duration; return this; }
     public Builder channelName(String name) { this.channelName = name; return this; }
@@ -208,6 +222,14 @@ public class IncomingPhoneCallNotificationSettings implements Serializable {
 
   public String getFullScreenBackgroundColor() {
     return fullScreenBackgroundColor;
+  }
+
+  public String getFullScreenCallingNameColor() {
+    return fullScreenCallingNameColor;
+  }
+
+  public String getFullScreenCallingNumberColor() {
+    return fullScreenCallingNumberColor;
   }
 
   public String getColor() {

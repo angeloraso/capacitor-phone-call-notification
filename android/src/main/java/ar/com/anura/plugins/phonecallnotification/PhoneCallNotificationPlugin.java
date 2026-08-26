@@ -222,6 +222,8 @@ public class PhoneCallNotificationPlugin extends Plugin implements PhoneCallNoti
     String holdAndAnswerButtonText = settings.getString("holdAndAnswerButtonText");
     String holdAndAnswerButtonColor = settings.getString("holdAndAnswerButtonColor");
     String fullScreenBackgroundColor = settings.getString("fullScreenBackgroundColor");
+    String fullScreenCallingNameColor = settings.getString("fullScreenCallingNameColor");
+    String fullScreenCallingNumberColor = settings.getString("fullScreenCallingNumberColor");
     String color = settings.getString("color");
     Integer durationValue = settings.getInteger("duration");
     int duration = durationValue != null ? durationValue : 0;
@@ -240,6 +242,8 @@ public class PhoneCallNotificationPlugin extends Plugin implements PhoneCallNoti
     validateColor("holdButtonColor", holdButtonColor);
     validateColor("holdAndAnswerButtonColor", holdAndAnswerButtonColor);
     validateColor("fullScreenBackgroundColor", fullScreenBackgroundColor);
+    validateColor("fullScreenCallingNameColor", fullScreenCallingNameColor);
+    validateColor("fullScreenCallingNumberColor", fullScreenCallingNumberColor);
 
     return new IncomingPhoneCallNotificationSettings.Builder()
       .icon(icon)
@@ -260,6 +264,8 @@ public class PhoneCallNotificationPlugin extends Plugin implements PhoneCallNoti
       .holdAndAnswerButtonText(holdAndAnswerButtonText)
       .holdAndAnswerButtonColor(holdAndAnswerButtonColor)
       .fullScreenBackgroundColor(fullScreenBackgroundColor)
+      .fullScreenCallingNameColor(fullScreenCallingNameColor)
+      .fullScreenCallingNumberColor(fullScreenCallingNumberColor)
       .color(color)
       .duration(duration)
       .channelName(channelName)

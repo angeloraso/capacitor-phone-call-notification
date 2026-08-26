@@ -338,6 +338,20 @@
           "type": "string"
         },
         {
+          "name": "fullScreenCallingNameColor",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "fullScreenCallingNumberColor",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
           "name": "color",
           "tags": [],
           "docs": "",

@@ -6,10 +6,12 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Outline;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewOutlineProvider;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -117,6 +119,15 @@ public class IncomingCallFullNotificationActivity extends AppCompatActivity {
     LinearLayout callWaitingActions = findViewById(R.id.incoming_call_waiting_actions);
 
     background.setBackgroundColor(parseColor(settings.getFullScreenBackgroundColor()));
+    callingName.setTextColor(parseColor(settings.getFullScreenCallingNameColor()));
+    callingNumber.setTextColor(parseColor(settings.getFullScreenCallingNumberColor()));
+    picture.setOutlineProvider(new ViewOutlineProvider() {
+      @Override
+      public void getOutline(View view, Outline outline) {
+        outline.setOval(0, 0, view.getWidth(), view.getHeight());
+      }
+    });
+    picture.setClipToOutline(true);
     picture.setImageResource(getPictureResId(settings.getPicture()));
     callingName.setText(settings.getCallingName());
     callingNumber.setText(settings.getCallingNumber());
