@@ -200,7 +200,7 @@ public class IncomingCallFullNotificationActivity extends AppCompatActivity {
     if (mainIntent != null) {
       mainIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
       context.startActivity(mainIntent);
-      finishAndRemoveTask();
+      finish();
     } else {
       Log.e(TAG, "Unable to resolve the host application's launcher activity");
       dismissIncomingCall();
@@ -212,7 +212,7 @@ public class IncomingCallFullNotificationActivity extends AppCompatActivity {
     if (restoreScreenOnDismiss) {
       setTurnScreenOn(false);
     }
-    finishAndRemoveTask();
+    finish();
   }
 
   private int getPictureResId(String name) {
