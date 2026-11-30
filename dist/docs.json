@@ -352,6 +352,27 @@
           "type": "string"
         },
         {
+          "name": "fullScreenPhoneIconColor",
+          "tags": [],
+          "docs": "Android full-screen phone icon color at rest. Default: #202124.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "fullScreenDeclinePhoneIconColor",
+          "tags": [],
+          "docs": "Fixed phone icon color while dragging left to decline. Default: #FFFFFF.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "fullScreenAnswerPhoneIconColor",
+          "tags": [],
+          "docs": "Fixed phone icon color while dragging right to answer. Default: #FFFFFF.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
           "name": "color",
           "tags": [],
           "docs": "",

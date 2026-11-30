@@ -28,6 +28,12 @@ export interface IncomingPhoneCallNotificationSettings {
     fullScreenBackgroundColor: string;
     fullScreenCallingNameColor: string;
     fullScreenCallingNumberColor: string;
+    /** Android full-screen phone icon color at rest. Default: #202124. */
+    fullScreenPhoneIconColor: string;
+    /** Fixed phone icon color while dragging left to decline. Default: #FFFFFF. */
+    fullScreenDeclinePhoneIconColor: string;
+    /** Fixed phone icon color while dragging right to answer. Default: #FFFFFF. */
+    fullScreenAnswerPhoneIconColor: string;
     color: string;
     duration: number;
     channelName: string;
