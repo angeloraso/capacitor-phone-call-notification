@@ -160,16 +160,19 @@ public class IncomingCallFullNotificationActivity extends AppCompatActivity {
       standardActions.setVisibility(View.VISIBLE);
       callWaitingActions.setVisibility(View.GONE);
 
-      configureButton(
-        findViewById(R.id.incoming_call_decline),
+      TextView declineLabel = findViewById(R.id.incoming_call_decline_label);
+      TextView answerLabel = findViewById(R.id.incoming_call_answer_label);
+      declineLabel.setText(settings.getDeclineButtonText());
+      declineLabel.setTextColor(parseColor(settings.getDeclineButtonColor()));
+      answerLabel.setText(settings.getAnswerButtonText());
+      answerLabel.setTextColor(parseColor(settings.getAnswerButtonColor()));
+      IncomingCallSwipeView swipe = findViewById(R.id.incoming_call_swipe);
+      swipe.configure(
+        parseColor(settings.getDeclineButtonColor()),
+        parseColor(settings.getAnswerButtonColor()),
         settings.getDeclineButtonText(),
-        settings.getDeclineButtonColor(),
-        () -> handleAction("decline", false)
-      );
-      configureButton(
-        findViewById(R.id.incoming_call_answer),
         settings.getAnswerButtonText(),
-        settings.getAnswerButtonColor(),
+        () -> handleAction("decline", false),
         () -> handleAction("answer", true)
       );
     }
