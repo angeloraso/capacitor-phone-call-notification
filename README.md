@@ -2,9 +2,11 @@
 
 Capacitor plugin to create phone call notifications
 
-On Android, the full-screen incoming-call screen uses a white circular phone control at the bottom center. Drag it left to decline or right to answer, then release after reaching 75% of the available travel on that side. A short haptic cue marks the threshold, subject to the device's haptic settings. Releasing early or canceling the gesture returns the circle to the center. Arrows illuminate sequentially outward on both sides while idle and hide during dragging. The circle progressively takes the selected action's color.
+On Android, the full-screen incoming-call screen uses a white circular phone control at the bottom center, on a white track with fully rounded ends. The track stays visible during dragging. Drag the circle left to decline or right to answer, then release after reaching 75% of the available travel on that side. A short haptic cue marks the threshold, subject to the device's haptic settings. Releasing early or canceling the gesture returns the circle to the center. Arrows illuminate sequentially outward on both sides while idle and hide during dragging. The phone icon performs a tada animation (rotation and scaling) every two seconds while idle, stopping when touched or when the screen is hidden. Animations respect the device's animator setting. The circle progressively takes the selected action's color.
 
 Configure `declineButtonText`, `answerButtonText`, `declineButtonColor`, and `answerButtonColor` through the existing incoming-call settings (globally or per call) to customize the side labels, arrows, and action colors. Screen readers expose both call actions on the same control. Call-waiting screens retain their three buttons, and compact notifications retain their existing actions.
+
+The phone icon uses three independently configurable colors: `fullScreenPhoneIconColor` at rest (default `#202124`), `fullScreenDeclinePhoneIconColor` while dragging left (default `#FFFFFF`), and `fullScreenAnswerPhoneIconColor` while dragging right (default `#FFFFFF`). Each color stays fixed in its corresponding state, without automatic contrast changes. These options work both in `setGlobalNotificationSettings({ incoming: { ... } })` and in per-call settings passed to `showIncomingPhoneCallNotification({ ... })`.
 
 For an in-progress call, pass the current number of sessions in `sessionCount`. The expanded notification only displays the switch-session button when that value is greater than one. Button presses are emitted through the `response` listener as `terminate`, `mute`, `hold`, or `switchSession`.
 
@@ -185,34 +187,37 @@ removeAllListeners() => Promise<void>
 
 #### IncomingPhoneCallNotificationSettings
 
-| Prop                                | Type                 |
-| ----------------------------------- | -------------------- |
-| **`icon`**                          | <code>string</code>  |
-| **`picture`**                       | <code>string</code>  |
-| **`callWaiting`**                   | <code>boolean</code> |
-| **`declineButtonText`**             | <code>string</code>  |
-| **`declineButtonColor`**            | <code>string</code>  |
-| **`answerButtonText`**              | <code>string</code>  |
-| **`answerButtonColor`**             | <code>string</code>  |
-| **`terminateAndAnswerButtonText`**  | <code>string</code>  |
-| **`terminateAndAnswerButtonColor`** | <code>string</code>  |
-| **`terminateButtonText`**           | <code>string</code>  |
-| **`terminateButtonColor`**          | <code>string</code>  |
-| **`declineCallWaitingButtonText`**  | <code>string</code>  |
-| **`declineCallWaitingButtonColor`** | <code>string</code>  |
-| **`holdButtonText`**                | <code>string</code>  |
-| **`holdButtonColor`**               | <code>string</code>  |
-| **`holdAndAnswerButtonText`**       | <code>string</code>  |
-| **`holdAndAnswerButtonColor`**      | <code>string</code>  |
-| **`fullScreenBackgroundColor`**     | <code>string</code>  |
-| **`fullScreenCallingNameColor`**    | <code>string</code>  |
-| **`fullScreenCallingNumberColor`**  | <code>string</code>  |
-| **`color`**                         | <code>string</code>  |
-| **`duration`**                      | <code>number</code>  |
-| **`channelName`**                   | <code>string</code>  |
-| **`channelDescription`**            | <code>string</code>  |
-| **`callingName`**                   | <code>string</code>  |
-| **`callingNumber`**                 | <code>string</code>  |
+| Prop                                  | Type                 | Description                                                              |
+| ------------------------------------- | -------------------- | ------------------------------------------------------------------------ |
+| **`icon`**                            | <code>string</code>  |                                                                          |
+| **`picture`**                         | <code>string</code>  |                                                                          |
+| **`callWaiting`**                     | <code>boolean</code> |                                                                          |
+| **`declineButtonText`**               | <code>string</code>  |                                                                          |
+| **`declineButtonColor`**              | <code>string</code>  |                                                                          |
+| **`answerButtonText`**                | <code>string</code>  |                                                                          |
+| **`answerButtonColor`**               | <code>string</code>  |                                                                          |
+| **`terminateAndAnswerButtonText`**    | <code>string</code>  |                                                                          |
+| **`terminateAndAnswerButtonColor`**   | <code>string</code>  |                                                                          |
+| **`terminateButtonText`**             | <code>string</code>  |                                                                          |
+| **`terminateButtonColor`**            | <code>string</code>  |                                                                          |
+| **`declineCallWaitingButtonText`**    | <code>string</code>  |                                                                          |
+| **`declineCallWaitingButtonColor`**   | <code>string</code>  |                                                                          |
+| **`holdButtonText`**                  | <code>string</code>  |                                                                          |
+| **`holdButtonColor`**                 | <code>string</code>  |                                                                          |
+| **`holdAndAnswerButtonText`**         | <code>string</code>  |                                                                          |
+| **`holdAndAnswerButtonColor`**        | <code>string</code>  |                                                                          |
+| **`fullScreenBackgroundColor`**       | <code>string</code>  |                                                                          |
+| **`fullScreenCallingNameColor`**      | <code>string</code>  |                                                                          |
+| **`fullScreenCallingNumberColor`**    | <code>string</code>  |                                                                          |
+| **`fullScreenPhoneIconColor`**        | <code>string</code>  | Android full-screen phone icon color at rest. Default: #202124.          |
+| **`fullScreenDeclinePhoneIconColor`** | <code>string</code>  | Fixed phone icon color while dragging left to decline. Default: #FFFFFF. |
+| **`fullScreenAnswerPhoneIconColor`**  | <code>string</code>  | Fixed phone icon color while dragging right to answer. Default: #FFFFFF. |
+| **`color`**                           | <code>string</code>  |                                                                          |
+| **`duration`**                        | <code>number</code>  |                                                                          |
+| **`channelName`**                     | <code>string</code>  |                                                                          |
+| **`channelDescription`**              | <code>string</code>  |                                                                          |
+| **`callingName`**                     | <code>string</code>  |                                                                          |
+| **`callingNumber`**                   | <code>string</code>  |                                                                          |
 
 
 #### CallInProgressNotificationSettings

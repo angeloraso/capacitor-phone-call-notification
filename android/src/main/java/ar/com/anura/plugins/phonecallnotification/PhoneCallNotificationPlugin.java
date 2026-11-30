@@ -224,6 +224,9 @@ public class PhoneCallNotificationPlugin extends Plugin implements PhoneCallNoti
     String fullScreenBackgroundColor = settings.getString("fullScreenBackgroundColor");
     String fullScreenCallingNameColor = settings.getString("fullScreenCallingNameColor");
     String fullScreenCallingNumberColor = settings.getString("fullScreenCallingNumberColor");
+    String fullScreenPhoneIconColor = settings.getString("fullScreenPhoneIconColor");
+    String fullScreenDeclinePhoneIconColor = settings.getString("fullScreenDeclinePhoneIconColor");
+    String fullScreenAnswerPhoneIconColor = settings.getString("fullScreenAnswerPhoneIconColor");
     String color = settings.getString("color");
     Integer durationValue = settings.getInteger("duration");
     int duration = durationValue != null ? durationValue : 0;
@@ -244,6 +247,9 @@ public class PhoneCallNotificationPlugin extends Plugin implements PhoneCallNoti
     validateColor("fullScreenBackgroundColor", fullScreenBackgroundColor);
     validateColor("fullScreenCallingNameColor", fullScreenCallingNameColor);
     validateColor("fullScreenCallingNumberColor", fullScreenCallingNumberColor);
+    validateColor("fullScreenPhoneIconColor", fullScreenPhoneIconColor);
+    validateColor("fullScreenDeclinePhoneIconColor", fullScreenDeclinePhoneIconColor);
+    validateColor("fullScreenAnswerPhoneIconColor", fullScreenAnswerPhoneIconColor);
 
     return new IncomingPhoneCallNotificationSettings.Builder()
       .icon(icon)
@@ -266,6 +272,9 @@ public class PhoneCallNotificationPlugin extends Plugin implements PhoneCallNoti
       .fullScreenBackgroundColor(fullScreenBackgroundColor)
       .fullScreenCallingNameColor(fullScreenCallingNameColor)
       .fullScreenCallingNumberColor(fullScreenCallingNumberColor)
+      .fullScreenPhoneIconColor(fullScreenPhoneIconColor)
+      .fullScreenDeclinePhoneIconColor(fullScreenDeclinePhoneIconColor)
+      .fullScreenAnswerPhoneIconColor(fullScreenAnswerPhoneIconColor)
       .color(color)
       .duration(duration)
       .channelName(channelName)

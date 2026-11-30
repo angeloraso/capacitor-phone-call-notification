@@ -167,6 +167,11 @@ public class IncomingCallFullNotificationActivity extends AppCompatActivity {
       answerLabel.setText(settings.getAnswerButtonText());
       answerLabel.setTextColor(parseColor(settings.getAnswerButtonColor()));
       IncomingCallSwipeView swipe = findViewById(R.id.incoming_call_swipe);
+      swipe.setPhoneIconColors(
+        parseColor(settings.getFullScreenPhoneIconColor()),
+        parseColor(settings.getFullScreenDeclinePhoneIconColor()),
+        parseColor(settings.getFullScreenAnswerPhoneIconColor())
+      );
       swipe.configure(
         parseColor(settings.getDeclineButtonColor()),
         parseColor(settings.getAnswerButtonColor()),

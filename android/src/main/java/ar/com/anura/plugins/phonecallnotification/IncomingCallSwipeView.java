@@ -22,14 +22,19 @@ import androidx.core.graphics.ColorUtils;
 public class IncomingCallSwipeView extends View {
 
   private static final float CONFIRM_FRACTION = 0.75f;
+  private static final float[] TADA_SCALES = { 1, 0.9f, 0.9f, 1.1f, 1.1f, 1.1f, 1.1f, 1.1f, 1.1f, 1.1f, 1 };
+  private static final float[] TADA_ROTATIONS = { 0, -3, -3, 3, -3, 3, -3, 3, -3, 3, 0 };
   private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Path arrow = new Path();
   private final Drawable phone;
   private final float radius;
   private final int touchSlop;
   private ValueAnimator arrowsAnimator;
+  private ValueAnimator phoneAnimator;
   private ValueAnimator returnAnimator;
   private float phase;
+  private float phoneScale = 1;
+  private float phoneRotation;
   private float offset;
   private float downX;
   private float downY;
@@ -37,6 +42,9 @@ public class IncomingCallSwipeView extends View {
   private int armedDirection;
   private int declineColor;
   private int answerColor;
+  private int phoneIconColor;
+  private int declinePhoneIconColor;
+  private int answerPhoneIconColor;
   private boolean committed;
   private Runnable decline;
   private Runnable answer;
@@ -61,7 +69,14 @@ public class IncomingCallSwipeView extends View {
     this.answer = answer;
     setContentDescription(declineText + " / " + answerText);
     invalidate();
-    updateArrows();
+    updateIdleAnimations();
+  }
+
+  public void setPhoneIconColors(int idleColor, int declineColor, int answerColor) {
+    phoneIconColor = idleColor;
+    declinePhoneIconColor = declineColor;
+    answerPhoneIconColor = answerColor;
+    invalidate();
   }
 
   private float dp(float value) {
@@ -77,6 +92,9 @@ public class IncomingCallSwipeView extends View {
     super.onDraw(canvas);
     float centerX = getWidth() / 2f;
     float centerY = getHeight() / 2f;
+    paint.setStyle(Paint.Style.FILL);
+    paint.setColor(Color.WHITE);
+    canvas.drawRoundRect(dp(8), centerY - radius, getWidth() - dp(8), centerY + radius, radius, radius, paint);
     if (pointerId == MotionEvent.INVALID_POINTER_ID && returnAnimator == null && !committed) {
       drawArrows(canvas, centerX, centerY, -1, declineColor);
       drawArrows(canvas, centerX, centerY, 1, answerColor);
@@ -86,13 +104,16 @@ public class IncomingCallSwipeView extends View {
     paint.setStyle(Paint.Style.FILL);
     paint.setColor(color);
     canvas.drawCircle(centerX + offset, centerY, radius, paint);
-    // Keep the phone visible even when consumers configure a very light action color.
-    phone.setTint(ColorUtils.calculateLuminance(color | 0xFF000000) > 0.5 ? Color.rgb(32, 33, 36) : Color.WHITE);
+    phone.setTint(offset == 0 ? phoneIconColor : offset < 0 ? declinePhoneIconColor : answerPhoneIconColor);
     int halfIcon = (int) dp(16);
     int x = Math.round(centerX + offset);
     int y = Math.round(centerY);
     phone.setBounds(x - halfIcon, y - halfIcon, x + halfIcon, y + halfIcon);
+    int saveCount = canvas.save();
+    canvas.rotate(phoneRotation, x, y);
+    canvas.scale(phoneScale, phoneScale, x, y);
     phone.draw(canvas);
+    canvas.restoreToCount(saveCount);
   }
 
   private void drawArrows(Canvas canvas, float centerX, float centerY, int direction, int color) {
@@ -131,7 +152,7 @@ public class IncomingCallSwipeView extends View {
         pointerId = event.getPointerId(0);
         armedDirection = 0;
         getParent().requestDisallowInterceptTouchEvent(true);
-        updateArrows();
+        updateIdleAnimations();
         invalidate();
         return true;
       case MotionEvent.ACTION_MOVE:
@@ -179,7 +200,7 @@ public class IncomingCallSwipeView extends View {
     pointerId = MotionEvent.INVALID_POINTER_ID;
     if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(false);
     cancelReturn();
-    updateArrows();
+    updateIdleAnimations();
     invalidate();
     (direction < 0 ? decline : answer).run();
   }
@@ -197,14 +218,14 @@ public class IncomingCallSwipeView extends View {
         invalidate();
         if (animation.getAnimatedFraction() == 1f) {
           returnAnimator = null;
-          updateArrows();
+          updateIdleAnimations();
         }
       });
       returnAnimator.start();
     } else {
       offset = 0;
     }
-    updateArrows();
+    updateIdleAnimations();
     invalidate();
   }
 
@@ -215,7 +236,7 @@ public class IncomingCallSwipeView extends View {
     }
   }
 
-  private void updateArrows() {
+  private void updateIdleAnimations() {
     boolean animate =
       isAttachedToWindow() &&
       isShown() &&
@@ -240,25 +261,54 @@ public class IncomingCallSwipeView extends View {
       arrowsAnimator.cancel();
       arrowsAnimator = null;
     }
+    if (animate && phoneAnimator == null) {
+      phoneAnimator = ValueAnimator.ofFloat(0, 1);
+      phoneAnimator.setDuration(2000);
+      phoneAnimator.setRepeatCount(ValueAnimator.INFINITE);
+      phoneAnimator.setInterpolator(new LinearInterpolator());
+      phoneAnimator.addUpdateListener((animation) -> {
+        // The first second performs tada; the second holds the phone still.
+        float frame = Math.min(10, (float) animation.getAnimatedValue() * 20);
+        int index = Math.min(9, (int) frame);
+        float fraction = frame - index;
+        phoneScale = TADA_SCALES[index] + (TADA_SCALES[index + 1] - TADA_SCALES[index]) * fraction;
+        phoneRotation = TADA_ROTATIONS[index] + (TADA_ROTATIONS[index + 1] - TADA_ROTATIONS[index]) * fraction;
+        invalidate();
+      });
+      phoneAnimator.start();
+    } else if (!animate) {
+      stopPhoneAnimation();
+    }
+  }
+
+  private void stopPhoneAnimation() {
+    if (phoneAnimator != null) {
+      phoneAnimator.cancel();
+      phoneAnimator = null;
+    }
+    phoneScale = 1;
+    phoneRotation = 0;
+    invalidate();
   }
 
   @Override
   public void onWindowFocusChanged(boolean hasWindowFocus) {
     super.onWindowFocusChanged(hasWindowFocus);
     if (!hasWindowFocus) resetGesture();
-    updateArrows();
+    updateIdleAnimations();
   }
 
   @Override
   public void onVisibilityAggregated(boolean isVisible) {
     super.onVisibilityAggregated(isVisible);
     if (!isVisible) resetGesture();
-    updateArrows();
+    updateIdleAnimations();
   }
 
   @Override
   protected void onDetachedFromWindow() {
     cancelReturn();
+    stopPhoneAnimation();
     if (arrowsAnimator != null) {
       arrowsAnimator.cancel();
       arrowsAnimator = null;
