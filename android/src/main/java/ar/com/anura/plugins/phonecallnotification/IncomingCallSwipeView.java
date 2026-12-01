@@ -53,7 +53,7 @@ public class IncomingCallSwipeView extends View {
 
   public IncomingCallSwipeView(Context context, AttributeSet attrs) {
     super(context, attrs);
-    radius = dp(36);
+    radius = dp(40);
     touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
     phone = context.getDrawable(R.drawable.incoming_call_swipe_phone).mutate();
     setFocusable(true);
@@ -92,9 +92,10 @@ public class IncomingCallSwipeView extends View {
     super.onDraw(canvas);
     float centerX = getWidth() / 2f;
     float centerY = getHeight() / 2f;
+    float trackRadius = dp(28);
     paint.setStyle(Paint.Style.FILL);
     paint.setColor(Color.WHITE);
-    canvas.drawRoundRect(dp(8), centerY - radius, getWidth() - dp(8), centerY + radius, radius, radius, paint);
+    canvas.drawRoundRect(dp(8), centerY - trackRadius, getWidth() - dp(8), centerY + trackRadius, trackRadius, trackRadius, paint);
     if (pointerId == MotionEvent.INVALID_POINTER_ID && returnAnimator == null && !committed) {
       drawArrows(canvas, centerX, centerY, -1, declineColor);
       drawArrows(canvas, centerX, centerY, 1, answerColor);
@@ -104,6 +105,10 @@ public class IncomingCallSwipeView extends View {
     paint.setStyle(Paint.Style.FILL);
     paint.setColor(color);
     canvas.drawCircle(centerX + offset, centerY, radius, paint);
+    paint.setStyle(Paint.Style.STROKE);
+    paint.setStrokeWidth(dp(2));
+    paint.setColor(Color.rgb(95, 99, 104));
+    canvas.drawCircle(centerX + offset, centerY, radius - dp(1), paint);
     phone.setTint(offset == 0 ? phoneIconColor : offset < 0 ? declinePhoneIconColor : answerPhoneIconColor);
     int halfIcon = (int) dp(16);
     int x = Math.round(centerX + offset);
@@ -118,7 +123,7 @@ public class IncomingCallSwipeView extends View {
 
   private void drawArrows(Canvas canvas, float centerX, float centerY, int direction, int color) {
     float start = radius + dp(18);
-    float end = getWidth() / 2f - dp(12);
+    float end = getWidth() / 2f - dp(32);
     if (end <= start) return;
     paint.setStyle(Paint.Style.STROKE);
     paint.setStrokeWidth(dp(3));
