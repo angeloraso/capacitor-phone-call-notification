@@ -104,11 +104,9 @@ public class IncomingCallSwipeView extends View {
     int color = ColorUtils.blendARGB(Color.WHITE, offset < 0 ? declineColor : answerColor, progress);
     paint.setStyle(Paint.Style.FILL);
     paint.setColor(color);
+    paint.setShadowLayer(dp(4), 0, dp(2), 0x33000000);
     canvas.drawCircle(centerX + offset, centerY, radius, paint);
-    paint.setStyle(Paint.Style.STROKE);
-    paint.setStrokeWidth(dp(2));
-    paint.setColor(Color.rgb(95, 99, 104));
-    canvas.drawCircle(centerX + offset, centerY, radius - dp(1), paint);
+    paint.clearShadowLayer();
     phone.setTint(offset == 0 ? phoneIconColor : offset < 0 ? declinePhoneIconColor : answerPhoneIconColor);
     int halfIcon = (int) dp(16);
     int x = Math.round(centerX + offset);
